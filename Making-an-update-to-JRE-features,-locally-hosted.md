@@ -1,6 +1,6 @@
 This is a quick draft, will be expanded when the p2 site arrives at their "real" hosting site. The scripts are all quite safe to run and work well. You will need `bash` and `mvn` installed. 
 
-# Clone
+# Build and try out locally
 
 - best is to clone it next to JCT/core which should be linked from or have the name `core`. Alternatively, to make version bumping work, `export JCT_CORE_HOME=...` to your environment.
 
@@ -37,6 +37,12 @@ bin/publish-p2local-jre
 
 bin/bump/jre-version-allplatforms
 ```
+
+# Hosting
+
+For now, we "creatively use" this repository as a github pages binary hosting service to deliver built p2 sites, which is due to change soon. 
+
+Changes you make are not automatically deployed on `git push` though -- the `bin/publish-p2-*` scripts do that. `bin/publish-p2local-*` are safe as they use Maven Jetty for doing it through http://localhost/{site}
 
 # Troubleshooting
 
