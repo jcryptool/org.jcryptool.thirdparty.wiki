@@ -13,9 +13,18 @@ cd org.jcryptool.thirdparty
 The scripts are pretty self-explanatory. E.g. `bin/build-jre-and-p2` is just two `mvn -pl <project-list> -am clean package [install]` calls. To use a localhost-ed site, you have to change {JCT-core}/o.j.target/o.j.target.target accordingly (look for a "jre" url and change to `http://localhost:8080/site` . )
 
 ```sh
-bin/build-jre-and-p2          # builds JRE features in /projects and their respective p2 site in /releng
+# builds JRE features in /projects and their 
+# respective p2 site in /releng
+bin/build-jre-and-p2          
 
-bin/publish-p2local-jre       # hosts the JRE p2 site on locahost:8080/site (alternatively, -Djetty.port={port})
+# hosts the JRE p2 site on locahost:8080/site 
+# (alternatively, add -Djetty.port={port})
+bin/publish-p2local-jre       
 
-bin/bump/jre-version-allplatforms  # guides you through a version bump for the JRE in o.j.thirdparty and ../core (by default). Only targets specific files, no depth dearch mess. it does 'sed -i {}' however, so use common sense
+# guides you through a version bump for the JRE 
+#  .. in o.j.thirdparty and ../core (by default). 
+# Only targets specific files, no depth dearch mess. 
+# It does 'sed -i {}' however, so use common sense.
+
+bin/bump/jre-version-allplatforms
 ```
