@@ -42,7 +42,7 @@ bin/bump/jre-version-allplatforms
 
 For now, we "creatively use" this repository as a github pages binary hosting service to deliver built p2 sites, which is due to change soon. 
 
-Changes you make are not automatically deployed on `git push` though -- the `bin/publish-p2-*` scripts do that. `bin/publish-p2local-*` are safe as they use Maven Jetty for doing it through http://localhost/{site}
+Changes you make are not automatically deployed on `git push`, though -- the `bin/publish-p2-*` scripts do that. `bin/publish-p2local-*` are safe as they use Maven Jetty for doing it through http://localhost/{site}
 
 # Troubleshooting
 
