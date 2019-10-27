@@ -1,4 +1,4 @@
-This is a quick draft, will be expanded when the p2 site arrives at their "real" hosting site. The scripts are all quite safe to run and work well. You will need `bash` and `mvn` installed. To ensure maximum reproductibility, you could temporarily `mv ~/.m2 ~/.m2-stash`. 
+This is a quick draft, will be expanded when the p2 site arrives at their "real" hosting site. The scripts are all quite safe to run and work well. You will need `bash` and `mvn` installed. 
 
 # Clone
 
@@ -28,3 +28,7 @@ bin/publish-p2local-jre
 
 bin/bump/jre-version-allplatforms
 ```
+
+# Troubleshooting
+
+- One could temporarily `mv ~/.m2 ~/.m2-stash` but it is not required.
