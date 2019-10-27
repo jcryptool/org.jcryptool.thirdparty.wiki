@@ -15,10 +15,12 @@ The scripts are pretty self-explanatory. E.g. `bin/build-jre-and-p2` is just two
 ```sh
 # builds JRE features in /projects and their 
 # respective p2 site in /releng
+
 bin/build-jre-and-p2          
 
 # hosts the JRE p2 site on locahost:8080/site 
 # (alternatively, add -Djetty.port={port})
+
 bin/publish-p2local-jre       
 
 # guides you through a version bump for the JRE 
