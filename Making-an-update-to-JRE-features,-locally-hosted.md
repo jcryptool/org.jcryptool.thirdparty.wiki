@@ -1,4 +1,4 @@
-This is a quick draft, will be expanded when the p2 site arrives at their "real" hosting site. 
+This is a quick draft, will be expanded when the p2 site arrives at their "real" hosting site. The scripts are all quite safe to run and work well.
 
 # Clone
 
