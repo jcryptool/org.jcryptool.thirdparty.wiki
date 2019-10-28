@@ -1,4 +1,4 @@
-This is a quick draft, will be expanded when the p2 site arrives at their "real" hosting site. The scripts are all quite safe to run and work well. You will need `bash` and `mvn` installed. 
+This is a quick draft, will be expanded when the p2 site arrives at their "real" hosting site. The scripts are all quite safe to run and work well (Though untested under OS X). You will need `bash` and `mvn` installed. 
 
 # Build and try out locally
 
