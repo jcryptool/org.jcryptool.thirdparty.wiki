@@ -1,8 +1,8 @@
 On the example of an update to `releng/org.jcryptool.thirdparty.libraries.p2`, we demonstrate how to directly use updates made to the pom.xml from that project. To that end, we need to 
 
-- 1) **Build** the modifications; as an example, we assume these lines as added: https://github.com/jcryptool/org.jcryptool.thirdparty/blob/a7c975ac1be978713b51a89db323834ba76d68e2/releng/org.jcryptool.thirdparty.libraries.p2/pom.xml#L29-L34 -- this introduces the google guava library from maven central.
-- 2) **Publish** the new state locally
-- 3) modify the **target platform** of JCrypTool to recognize the now locally hosted artifacts.
+- (**1**) **Build** the modifications; as an example, we assume these lines as added: https://github.com/jcryptool/org.jcryptool.thirdparty/blob/a7c975ac1be978713b51a89db323834ba76d68e2/releng/org.jcryptool.thirdparty.libraries.p2/pom.xml#L29-L34 -- this introduces the google guava library from maven central.
+- (**2**) **Publish** the new state locally
+- (**3**) modify the **target platform** of JCrypTool to recognize the now locally hosted artifacts.
 
 # 0) Setup
 
@@ -48,4 +48,10 @@ In the target platform, replace the `cryptool.org/jct/libraries[...]` update sit
 </location>
 ```
 
-Eclipse needs to be made aware of that; Be sure you "Set as active target" / "Refresh Target" or even "Edit..."->"Manage"->(select your `localhost` site)->"Reload" (all from the GUI of your `.target` file.)
+Eclipse needs to be made aware of that; Be sure you "Set as active target" / "Refresh Target" or even "Edit..."->"Manage"->(select your `localhost` site)->"Reload" (all from the GUI of your `.target` file.). 
+
+Then of course, add references to these libraries in your `META-INF/MANIFEST.MF` file in the plug-in that needs the new libraries -- e.g. guava. The "Contents" tab of your `.target` file shows you available ids. A full workspace rebuild afterwards should make everything work neat from then on.
+
+**Later**
+
+After testing this and developing your code on these libraries, you have to make an actual update to the thirdparty repository and get the libraries published to cryptool.org, so that our builds get these libraries, too. Do a pull request of the update against `org.jcryptool.thirdparty` repository, or contact us [by mail](mailto:simonjena@gmail.com) or [via gitter](https://gitter.im/dschadow/jcryptool) to get a new library in the central target definition.
