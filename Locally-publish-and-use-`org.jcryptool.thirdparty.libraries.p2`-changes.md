@@ -27,12 +27,25 @@ The `build-all` program is a bash script. If you don't have bash (you are probab
 # 2) Publish
 
 ```sh
-# Hosting
+# assumed: cd org.jcryptool.thirdparty
+./bin/publish-p2local-libraries-misc
+```
 
-For now, we "creatively use" this repository as a github pages binary hosting service to deliver built p2 sites, which is due to change soon. 
+There are many publish-scripts in that folder; for now, stick to this one. Notice the `p2local` part -- it indicates, that a p2 repository for the artifacts is created, and then hosted _locally_ via a light-weight web server listening on `localhost`. This contains your libraries; the URL is by default `http://localhost:8080/site/libraries/`. The command will continue running until you stop it via e.g. `Ctrl+C` in the terminal. When stopped, the `localhost` URL is no longer available.
 
-Changes you make are not automatically deployed on `git push`, though -- the `bin/publish-p2-*` scripts do that. `bin/publish-p2local-*` are safe as they use Maven Jetty for doing it through http://localhost/{site}
+# Adapting the target platform
 
-# Troubleshooting
+The JCrypTool target platform is located at `<JCT-core-repository>/org.jcryptool.target/org.jcryptool.target.target`. You may copy this target definition file, change the copy and set the copy as your Eclipse workspace's main target.
 
-- One could temporarily `mv ~/.m2 ~/.m2-stash` but it is not required.
+In the target platform, replace the `cryptool.org/jct/libraries[...]` update site definition with the new local url `http://localhost:8080/site/libraries/`. If you're not also hosting `thirdparty-p2/jre` and `thirdparty-p2/m2bundle`, you should leave these entries alone. If you use the Eclipse GUI to edit the target platform to add a software site, it will let you select packages to include from there. Just select them all. For me, this results in:
+
+```xml
+<!-- ... other locations -->
+<location includeAllPlatforms="false" includeConfigurePhase="false" includeMode="planner" includeSource="true" type="InstallableUnit">
+	<repository location="http://localhost:8080/site/libraries"/>
+	<unit id="com.google.guava" version="26.0.0.jre"/>
+	<unit id="com.google.guava.source" version="26.0.0.jre"/>
+</location>
+```
+
+Eclipse needs to be made aware of that; Be sure you "Set as active target" / "Refresh Target" or even "Edit..."->"Manage"->(select your `localhost` site)->"Reload" (all from the GUI of your `.target` file.)
